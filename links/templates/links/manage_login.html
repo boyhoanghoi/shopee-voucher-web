@@ -3,19 +3,24 @@
 {% block title %}Đăng nhập admin{% endblock %}
 
 {% block content %}
-<section class="login-page">
-  <div class="login-card">
-    <div class="login-badge">Admin</div>
+<section class="admin-login-page">
+  <div class="admin-login-card">
+    <div class="admin-login-logo">
+      <span>S</span>
+    </div>
+
+    <p class="admin-login-kicker">Admin Dashboard</p>
 
     <h1>Đăng nhập quản trị</h1>
-    <p class="login-desc">
-      Khu vực này chỉ dành cho người quản lý kho mã.
+
+    <p class="admin-login-desc">
+      Khu vực này chỉ dành cho người quản lý kho mã. Vui lòng nhập tài khoản admin để tiếp tục.
     </p>
 
-    <form method="post" class="login-form">
+    <form method="post" class="admin-login-form">
       {% csrf_token %}
 
-      <label>
+      <label class="admin-login-field">
         <span>Tài khoản</span>
         <input
           type="text"
@@ -26,7 +31,7 @@
         >
       </label>
 
-      <label>
+      <label class="admin-login-field">
         <span>Mật khẩu</span>
         <input
           type="password"
@@ -37,13 +42,13 @@
         >
       </label>
 
-      <button type="submit" class="btn btn-primary btn-full">
+      <button type="submit" class="admin-login-button">
         Đăng nhập
       </button>
     </form>
 
-    <p class="login-note">
-      Nếu quên tài khoản hoặc mật khẩu, hãy kiểm tra biến môi trường trên Render.
+    <p class="admin-login-note">
+      Tài khoản và mật khẩu được quản lý bằng biến môi trường trên Render.
     </p>
   </div>
 </section>

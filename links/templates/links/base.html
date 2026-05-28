@@ -27,7 +27,7 @@
 
       <nav class="nav-actions" aria-label="Điều hướng chính">
         <a href="{% url 'index' %}" class="nav-link">Trang khách</a>
-        <a href="{% url 'manage_links' %}" class="nav-link nav-link-primary">Admin</a>
+        <a href="{% url 'manage_login' %}" class="nav-link nav-link-primary">Admin</a>
         {% if request.session.link_hub_admin %}
           <a href="{% url 'manage_logout' %}" class="nav-link">Đăng xuất</a>
         {% endif %}
