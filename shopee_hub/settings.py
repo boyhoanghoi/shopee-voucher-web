@@ -80,8 +80,8 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-ADMIN_USERNAME = os.environ.get('ADMIN_USERNAME', 'vietlep5')
-ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '280881vietA')
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "vietlep5").strip()
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "280881vietA").strip()
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
