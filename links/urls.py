@@ -13,4 +13,5 @@ urlpatterns = [
     path('manage/reports/<int:pk>/resolve/', views.resolve_report, name='resolve_report'),
     path('manage/reports/<int:pk>/expire-link/', views.expire_reported_link, name='expire_reported_link'),
     path('manage/reports/<int:pk>/delete/', views.delete_report, name='delete_report'),
+    path("ping/", views.ping, name="ping"),
 ]

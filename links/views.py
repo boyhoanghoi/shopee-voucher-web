@@ -126,7 +126,10 @@ def manage_logout(request):
     messages.success(request, 'Đã đăng xuất admin.')
     return redirect('index')
 
+from django.http import JsonResponse
 
+def ping(request):
+    return JsonResponse({"status": "ok"})
 @admin_required
 def manage_links(request):
     editing_link = None
