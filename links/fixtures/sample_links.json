@@ -1,0 +1,94 @@
+[
+  {
+    "model": "links.couponlink",
+    "pk": 1,
+    "fields": {
+      "title": "Freeship 500k",
+      "url": "https://s.shopee.vn/4VZwxMPJxy",
+      "category": "Freeship",
+      "note": "Mã freeship ưu tiên.",
+      "voucher_style": "freeship",
+      "voucher_label": "Số lượng có hạn",
+      "discount_text": "Giảm tối đa 500kđ",
+      "discount_subtitle": "",
+      "min_spend": "Đơn tối thiểu 0đ",
+      "valid_text": "Có hiệu lực từ 30.04",
+      "progress_percent": 82,
+      "action_text": "Mua ngay",
+      "status": "active",
+      "priority": true,
+      "click_count": 0,
+      "created_at": "2026-01-01T08:00:00+07:00",
+      "updated_at": "2026-01-01T08:00:00+07:00"
+    }
+  },
+  {
+    "model": "links.couponlink",
+    "pk": 2,
+    "fields": {
+      "title": "Mã 80k hôm nay",
+      "url": "https://s.shopee.vn/9UycuZKatK",
+      "category": "Mã 80k",
+      "note": "Link mới cập nhật, dùng được thì chị dùng tiếp nha.",
+      "voucher_style": "shopee",
+      "voucher_label": "Số lượng có hạn",
+      "discount_text": "Giảm 80kđ",
+      "discount_subtitle": "",
+      "min_spend": "Đơn tối thiểu 0đ",
+      "valid_text": "Có hiệu lực từ 15.05",
+      "progress_percent": 58,
+      "action_text": "Mua ngay",
+      "status": "active",
+      "priority": false,
+      "click_count": 0,
+      "created_at": "2026-01-01T08:05:00+07:00",
+      "updated_at": "2026-01-01T08:05:00+07:00"
+    }
+  },
+  {
+    "model": "links.couponlink",
+    "pk": 3,
+    "fields": {
+      "title": "Mã 100k ưu tiên",
+      "url": "https://s.shopee.vn/8fPVv3hqib",
+      "category": "Mã 100k",
+      "note": "Nếu link chính hết mã thì chị thử link này.",
+      "voucher_style": "shopee",
+      "voucher_label": "Số lượng có hạn",
+      "discount_text": "Giảm 100kđ",
+      "discount_subtitle": "",
+      "min_spend": "Đơn tối thiểu 0đ",
+      "valid_text": "Có hiệu lực từ 15.05",
+      "progress_percent": 70,
+      "action_text": "Mua ngay",
+      "status": "active",
+      "priority": false,
+      "click_count": 0,
+      "created_at": "2026-01-01T08:10:00+07:00",
+      "updated_at": "2026-01-01T08:10:00+07:00"
+    }
+  },
+  {
+    "model": "links.couponlink",
+    "pk": 4,
+    "fields": {
+      "title": "Mã giảm 15%",
+      "url": "https://s.shopee.vn/example4",
+      "category": "Mã hôm nay",
+      "note": "Mã phụ.",
+      "voucher_style": "blue",
+      "voucher_label": "Limited",
+      "discount_text": "giảm 15%",
+      "discount_subtitle": "Giảm tối đa 100kđ",
+      "min_spend": "Đơn tối thiểu 0đ",
+      "valid_text": "Có hiệu lực hôm nay",
+      "progress_percent": 22,
+      "action_text": "Mua ngay",
+      "status": "expired",
+      "priority": false,
+      "click_count": 0,
+      "created_at": "2026-01-01T08:15:00+07:00",
+      "updated_at": "2026-01-01T08:15:00+07:00"
+    }
+  }
+]

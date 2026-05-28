@@ -1,0 +1,55 @@
+{% extends "links/base.html" %}
+
+{% block title %}Đăng nhập admin{% endblock %}
+
+{% block content %}
+<section class="container auth-wrap">
+  <div class="auth-card">
+    <div class="auth-icon">🔐</div>
+
+    <span class="section-label">Quản trị viên</span>
+    <h1>Đăng nhập admin</h1>
+    <p>Nhập tài khoản cố định để thêm, sửa, xóa và đánh dấu link hết mã.</p>
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+
+      <label>
+        <span>Tên đăng nhập</span>
+        <input
+          type="text"
+          name="username"
+          placeholder="Nhập tài khoản admin"
+          autocomplete="username"
+          autofocus
+          required
+        >
+      </label>
+
+      <label>
+        <span>Mật khẩu</span>
+        <input
+          type="password"
+          name="password"
+          placeholder="Nhập mật khẩu admin"
+          autocomplete="current-password"
+          required
+        >
+      </label>
+
+      <button class="btn btn-primary btn-full" type="submit">
+        Đăng nhập admin
+      </button>
+    </form>
+
+    <div class="login-hint">
+      <span>Tài khoản mặc định</span>
+      <strong>vietlep5</strong>
+      <span>Mật khẩu mặc định</span>
+      <strong>280881vietA</strong>
+    </div>
+
+    <p class="auth-note">Khi deploy thật có thể đổi bằng biến môi trường <code>ADMIN_USERNAME</code> và <code>ADMIN_PASSWORD</code>.</p>
+  </div>
+</section>
+{% endblock %}

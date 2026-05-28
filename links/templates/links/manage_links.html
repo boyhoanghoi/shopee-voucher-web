@@ -1,0 +1,304 @@
+{% extends "links/base.html" %}
+
+{% block title %}Admin - Quản lý voucher{% endblock %}
+
+{% block content %}
+<section class="container admin-section">
+  <div class="admin-hero">
+    <div>
+      <span class="eyebrow">Admin Dashboard{% if request.session.link_hub_admin_username %} · {{ request.session.link_hub_admin_username }}{% endif %}</span>
+      <h1>Quản lý kho voucher Shopee</h1>
+      <p>Không cần upload hình. Bạn chỉ nhập nội dung, web sẽ tự render thành thẻ voucher giống app Shopee.</p>
+    </div>
+
+    <div class="admin-hero-actions">
+      <a href="{% url 'index' %}" class="btn btn-soft">Xem trang khách</a>
+      <a href="{% url 'manage_logout' %}" class="btn btn-on-dark">Đăng xuất</a>
+    </div>
+  </div>
+
+  <div class="report-panel">
+    <div class="panel-head panel-head-row">
+      <div>
+        <span class="section-label">Thông báo từ khách</span>
+        <h2>Báo hết mã</h2>
+        <p>Có <strong>{{ new_report_count }}</strong> thông báo chưa xử lý. Khách bấm “Báo hết” ở trang ngoài sẽ hiện tại đây.</p>
+      </div>
+      <span class="report-count">{{ new_report_count }} mới</span>
+    </div>
+
+    <div class="report-list">
+      {% for report in reports %}
+        <div class="report-item {% if report.is_resolved %}is-resolved{% endif %}">
+          <div class="report-main">
+            <div class="report-title-row">
+              <strong>{{ report.link_title }}</strong>
+              {% if report.is_resolved %}
+                <span class="status-pill resolved">Đã xử lý</span>
+              {% else %}
+                <span class="status-pill warning">Chưa xử lý</span>
+              {% endif %}
+            </div>
+
+            <p class="report-url">{{ report.link_url }}</p>
+            <span class="click-line">Khách báo lúc {{ report.created_at|date:"d/m/Y H:i" }}</span>
+
+            {% if report.customer_note %}
+              <p class="report-note">Ghi chú: {{ report.customer_note }}</p>
+            {% endif %}
+          </div>
+
+          <div class="report-actions">
+            {% if report.coupon_link %}
+              <a href="{% url 'manage_links' %}?edit={{ report.coupon_link.id }}" class="mini-btn">Sửa link</a>
+
+              <form method="post" action="{% url 'expire_reported_link' report.id %}">
+                {% csrf_token %}
+                <button class="mini-btn danger" type="submit">Đánh dấu hết</button>
+              </form>
+            {% endif %}
+
+            {% if not report.is_resolved %}
+              <form method="post" action="{% url 'resolve_report' report.id %}">
+                {% csrf_token %}
+                <button class="mini-btn success" type="submit">Đã xử lý</button>
+              </form>
+            {% endif %}
+
+            <form method="post" action="{% url 'delete_report' report.id %}" onsubmit="return confirm('Xóa thông báo này nhé?');">
+              {% csrf_token %}
+              <button class="mini-btn" type="submit">Xóa báo cáo</button>
+            </form>
+          </div>
+        </div>
+      {% empty %}
+        <div class="empty-state compact">
+          <h3>Chưa có khách báo hết mã</h3>
+          <p>Khi khách bấm “Báo hết”, thông báo sẽ xuất hiện ở khu vực này.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="admin-grid voucher-admin-grid">
+    <div class="admin-panel">
+      <div class="panel-head">
+        <h2>{% if editing_link %}Sửa voucher{% else %}Thêm voucher mới{% endif %}</h2>
+        <p>Nhập thông tin bên dưới, thẻ voucher sẽ tự hiển thị đẹp ở trang khách.</p>
+      </div>
+
+      <form method="post" class="admin-form">
+        {% csrf_token %}
+
+        {% if editing_link %}
+          <input type="hidden" name="link_id" value="{{ editing_link.id }}">
+        {% endif %}
+
+        <div class="form-block-title">Thông tin link</div>
+
+        <label>
+          <span>Tên quản lý</span>
+          <input
+            type="text"
+            name="title"
+            value="{% if editing_link %}{{ editing_link.title }}{% endif %}"
+            placeholder="VD: Mã 100k hôm nay"
+            required
+          >
+        </label>
+
+        <label>
+          <span>Link Shopee thật</span>
+          <input
+            type="url"
+            name="url"
+            value="{% if editing_link %}{{ editing_link.url }}{% endif %}"
+            placeholder="https://s.shopee.vn/..."
+            required
+          >
+        </label>
+
+        <div class="form-row">
+          <label>
+            <span>Nhóm mã</span>
+            <select name="category">
+              {% for cat in categories %}
+                <option value="{{ cat }}" {% if editing_link and editing_link.category == cat %}selected{% endif %}>{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label>
+            <span>Trạng thái</span>
+            <select name="status">
+              <option value="active" {% if editing_link and editing_link.status == "active" %}selected{% endif %}>Còn dùng</option>
+              <option value="expired" {% if editing_link and editing_link.status == "expired" %}selected{% endif %}>Đã hết</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-block-title">Nội dung hiển thị trên voucher</div>
+
+        <div class="form-row">
+          <label>
+            <span>Kiểu voucher</span>
+            <select name="voucher_style">
+              {% for value, label in voucher_styles %}
+                <option value="{{ value }}" {% if editing_link and editing_link.voucher_style == value %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label>
+            <span>Nhãn đỏ phía trên</span>
+            <input
+              type="text"
+              name="voucher_label"
+              value="{% if editing_link %}{{ editing_link.voucher_label }}{% else %}Số lượng có hạn{% endif %}"
+              placeholder="VD: Số lượng có hạn"
+            >
+          </label>
+        </div>
+
+        <label>
+          <span>Dòng giảm chính</span>
+          <input
+            type="text"
+            name="discount_text"
+            value="{% if editing_link %}{{ editing_link.discount_text }}{% endif %}"
+            placeholder="VD: Giảm 100kđ / Giảm tối đa 500kđ / giảm 15%"
+            required
+          >
+        </label>
+
+        <label>
+          <span>Dòng phụ</span>
+          <input
+            type="text"
+            name="discount_subtitle"
+            value="{% if editing_link %}{{ editing_link.discount_subtitle }}{% endif %}"
+            placeholder="VD: Giảm tối đa 100kđ"
+          >
+        </label>
+
+        <div class="form-row">
+          <label>
+            <span>Điều kiện đơn</span>
+            <input
+              type="text"
+              name="min_spend"
+              value="{% if editing_link %}{{ editing_link.min_spend }}{% else %}Đơn tối thiểu 0đ{% endif %}"
+              placeholder="Đơn tối thiểu 0đ"
+            >
+          </label>
+
+          <label>
+            <span>Hiệu lực</span>
+            <input
+              type="text"
+              name="valid_text"
+              value="{% if editing_link %}{{ editing_link.valid_text }}{% else %}Có hiệu lực từ hôm nay{% endif %}"
+              placeholder="Có hiệu lực từ 15.05"
+            >
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            <span>Thanh sắp hết (%)</span>
+            <input
+              type="number"
+              name="progress_percent"
+              min="0"
+              max="100"
+              value="{% if editing_link %}{{ editing_link.progress_percent }}{% else %}68{% endif %}"
+            >
+          </label>
+
+          <label>
+            <span>Chữ nút mở</span>
+            <input
+              type="text"
+              name="action_text"
+              value="{% if editing_link %}{{ editing_link.action_text }}{% else %}Mua ngay{% endif %}"
+              placeholder="Mua ngay"
+            >
+          </label>
+        </div>
+
+        <label>
+          <span>Ghi chú phụ</span>
+          <textarea name="note" rows="3" placeholder="VD: Ưu tiên thử link này trước">{% if editing_link %}{{ editing_link.note }}{% endif %}</textarea>
+        </label>
+
+        <label class="check-line">
+          <input type="checkbox" name="priority" {% if editing_link and editing_link.priority %}checked{% endif %}>
+          <span>Đánh dấu là link ưu tiên</span>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">{% if editing_link %}Lưu thay đổi{% else %}Thêm voucher{% endif %}</button>
+          {% if editing_link %}
+            <a href="{% url 'manage_links' %}" class="btn btn-outline">Hủy sửa</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+
+    <div class="admin-panel">
+      <div class="panel-head panel-head-row">
+        <div>
+          <h2>Danh sách voucher</h2>
+          <p>Tổng cộng {{ links|length }} voucher trong hệ thống.</p>
+        </div>
+        <span class="water-badge">CSS Voucher</span>
+      </div>
+
+      <div class="admin-list">
+        {% for link in links %}
+          <div class="admin-item voucher-admin-item">
+            <div class="admin-voucher-mini voucher-{{ link.voucher_style }}">
+              <span>{{ link.brand_text }}</span>
+            </div>
+
+            <div class="admin-item-main">
+              <div class="admin-item-title">
+                {{ link.title }}
+                {% if link.priority %}<span class="mini-badge">Ưu tiên</span>{% endif %}
+              </div>
+              <p>{{ link.discount_text }} · {{ link.category }}</p>
+              <small>{{ link.url }}</small>
+              <span class="click-line">{{ link.click_count }} lượt mở · cập nhật {{ link.updated_at|date:"d/m H:i" }}</span>
+            </div>
+
+            <div class="admin-item-actions">
+              {% if link.status == 'active' %}
+                <span class="status-pill active">Còn dùng</span>
+              {% else %}
+                <span class="status-pill expired">Đã hết</span>
+              {% endif %}
+
+              <a href="{% url 'manage_links' %}?edit={{ link.id }}" class="mini-btn">Sửa</a>
+
+              <form method="post" action="{% url 'toggle_link_status' link.id %}">
+                {% csrf_token %}
+                <button class="mini-btn" type="submit">{% if link.status == 'active' %}Đánh dấu hết{% else %}Mở lại{% endif %}</button>
+              </form>
+
+              <form method="post" action="{% url 'delete_link' link.id %}" onsubmit="return confirm('Xóa voucher này nhé?');">
+                {% csrf_token %}
+                <button class="mini-btn danger" type="submit">Xóa</button>
+              </form>
+            </div>
+          </div>
+        {% empty %}
+          <div class="empty-state compact">
+            <h3>Chưa có voucher nào</h3>
+            <p>Thêm voucher đầu tiên ở form bên trái.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

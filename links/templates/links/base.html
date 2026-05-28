@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0369a1" />
+  <title>{% block title %}Kho mã Shopee{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'links/css/styles.css' %}">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{% url 'index' %}" class="brand" aria-label="Về trang chủ">
+        <span class="brand-logo">S</span>
+        <span>
+          <strong>Kho mã Shopee</strong>
+          <small>Bấm là mở link, khỏi chờ gửi mỗi ngày</small>
+        </span>
+      </a>
+
+      <nav class="nav-actions" aria-label="Điều hướng chính">
+        <a href="{% url 'index' %}" class="nav-link">Trang khách</a>
+        <a href="{% url 'manage_links' %}" class="nav-link nav-link-primary">Admin</a>
+        {% if request.session.link_hub_admin %}
+          <a href="{% url 'manage_logout' %}" class="nav-link">Đăng xuất</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% if messages %}
+      <div class="container">
+        <div class="messages">
+          {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© Kho mã Shopee</p>
+      <p>Link được cập nhật liên tục để khách dễ sử dụng hơn.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{% static 'links/js/main.js' %}"></script>
+</body>
+</html>

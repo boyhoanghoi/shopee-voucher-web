@@ -1,0 +1,129 @@
+{% extends "links/base.html" %}
+
+{% block title %}Trang khách - Kho mã Shopee{% endblock %}
+
+{% block content %}
+<section class="hero mobile-hero">
+  <div class="container hero-shell compact-hero">
+    <div class="hero-content">
+      <span class="eyebrow">🌊 Mã mới cập nhật liên tục</span>
+      <h1>Mở mã Shopee nhanh trong 1 chạm</h1>
+      <p>Chọn đúng voucher cần dùng rồi bấm “Mua ngay”. Link thật được ẩn, khách chỉ thấy thẻ mã gọn như trong app.</p>
+
+      <div class="hero-actions">
+        <a href="#links" class="btn btn-primary">Xem mã ngay</a>
+        <a href="{% url 'manage_links' %}" class="btn btn-soft">Admin</a>
+      </div>
+    </div>
+
+    <aside class="hero-phone-card" aria-label="Thông tin nhanh">
+      <div class="phone-topline"><span class="pulse-dot"></span>Đang sẵn sàng</div>
+      <div class="phone-stat">
+        <span>Link còn dùng</span>
+        <strong>{{ active_count }}</strong>
+      </div>
+      <div class="phone-note">Nếu app không tự mở, quay lại trang và bấm lại “Mua ngay”.</div>
+    </aside>
+  </div>
+</section>
+
+<section class="container section" id="links">
+  <div class="category-wrap" aria-label="Lọc nhanh theo nhóm mã">
+    <div class="category-scroller">
+      <a class="category-chip {% if not selected_category %}is-active{% endif %}" href="{% url 'index' %}{% if q %}?q={{ q|urlencode }}{% endif %}#links">Tất cả</a>
+      {% for cat in categories %}
+        <a class="category-chip {% if selected_category == cat %}is-active{% endif %}" href="?category={{ cat|urlencode }}{% if q %}&q={{ q|urlencode }}{% endif %}#links">{{ cat }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <form method="get" class="filter-card mobile-filter voucher-filter">
+    <div class="search-box">
+      <span>🔎</span>
+      <input
+        type="text"
+        name="q"
+        value="{{ q }}"
+        placeholder="Tìm 100k, 80k, freeship..."
+        autocomplete="off"
+      >
+    </div>
+
+    <select name="category" aria-label="Chọn nhóm mã">
+      <option value="">Tất cả nhóm mã</option>
+      {% for cat in categories %}
+        <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+
+    <button class="btn btn-primary" type="submit">Tìm</button>
+  </form>
+
+  <div class="voucher-grid">
+    {% for link in links %}
+      <article class="voucher-ticket voucher-{{ link.voucher_style }} {% if link.status != 'active' %}is-expired{% endif %}">
+        <div class="ticket-brand">
+          <div class="brand-mark">
+            {% if link.voucher_style == 'freeship' %}
+              <span>FREE</span><span>SHIP</span>
+            {% else %}
+              <span class="bag-icon">S</span>
+            {% endif %}
+          </div>
+          <strong>{{ link.brand_text }}</strong>
+          <small>{{ link.category }}</small>
+        </div>
+
+        <div class="ticket-info">
+          <div class="ticket-head">
+            {% if link.voucher_label %}
+              <span class="limit-ribbon">⚡ {{ link.voucher_label }}</span>
+            {% endif %}
+            {% if link.priority %}
+              <span class="priority-dot">Ưu tiên</span>
+            {% endif %}
+          </div>
+
+          <h3>{{ link.discount_text }}</h3>
+
+          {% if link.discount_subtitle %}
+            <p class="discount-subtitle">{{ link.discount_subtitle }}</p>
+          {% endif %}
+
+          <p class="min-spend">{{ link.min_spend }}</p>
+
+          <div class="ticket-progress" aria-hidden="true">
+            <span style="--progress: {{ link.progress_percent }}%;"></span>
+          </div>
+
+          <div class="ticket-bottom">
+            <span>{{ link.valid_text }}</span>
+            <span class="terms">Điều kiện</span>
+          </div>
+
+          <div class="ticket-actions">
+            {% if link.status == 'active' %}
+              <a href="{% url 'open_link' link.id %}" target="_blank" rel="noopener" class="ticket-open">
+                {{ link.action_text|default:"Mua ngay" }}
+              </a>
+            {% else %}
+              <button class="ticket-open is-disabled" type="button">Đã hết mã</button>
+            {% endif %}
+
+            <form method="post" action="{% url 'report_expired' link.id %}" class="report-form">
+              {% csrf_token %}
+              <button class="ticket-report" type="submit">Báo hết</button>
+            </form>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <div>🌊</div>
+        <h3>Chưa có link phù hợp</h3>
+        <p>Thử chọn nhóm khác hoặc xóa ô tìm kiếm.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
