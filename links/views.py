@@ -106,10 +106,13 @@ def manage_login(request):
         username = (request.POST.get('username') or '').strip()
         password = (request.POST.get('password') or '').strip()
 
-        if username == settings.ADMIN_USERNAME and password == settings.ADMIN_PASSWORD:
+        expected_username = str(settings.ADMIN_USERNAME or '').strip()
+        expected_password = str(settings.ADMIN_PASSWORD or '').strip()
+
+        if username == expected_username and password == expected_password:
             request.session['link_hub_admin'] = True
             request.session['link_hub_admin_username'] = username
-            messages.success(request, f'Đã đăng nhập admin: {username}.')
+            messages.success(request, 'Đã đăng nhập admin.')
             return redirect('manage_links')
 
         messages.error(request, 'Tên đăng nhập hoặc mật khẩu chưa đúng, vui lòng thử lại.')
