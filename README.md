@@ -52,12 +52,7 @@ Mở trang admin:
 http://127.0.0.1:8000/manage/
 ```
 
-Tài khoản admin mặc định:
 
-```txt
-Username: vietlep5
-Password: 280881vietA
-```
 
 ## Deploy Render / Koyeb
 
